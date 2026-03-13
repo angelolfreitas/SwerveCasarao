@@ -3,7 +3,7 @@
     "front": -5.9,
     "left": -5.9
   },
-  "absoluteEncoderOffset": 6.1523,
+  "absoluteEncoderOffset": 174.5,
   "drive": {
     "type": "sparkmax_neo",
     "id": 5,

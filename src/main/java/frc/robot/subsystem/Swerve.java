@@ -9,6 +9,7 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import swervelib.SwerveDrive;
 import swervelib.parser.SwerveParser;
@@ -26,9 +27,6 @@ public class Swerve extends SubsystemBase{
         try {
             swerveDrive = new SwerveParser(directory).createSwerveDrive(4);
             swerveDrive.resetDriveEncoders();
-
-
-            System.out.println("criou o swerve");
         } catch (Exception e) {
            e.printStackTrace();
         }
@@ -61,6 +59,10 @@ public class Swerve extends SubsystemBase{
             )
         );
         
+    }
+
+    public void reset(){
+        swerveDrive.zeroGyro();
     }
 
 

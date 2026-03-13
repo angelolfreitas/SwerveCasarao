@@ -10,10 +10,7 @@ import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import frc.robot.command.LeverCommand;
-import frc.robot.subsystem.Lever;
 import frc.robot.subsystem.Swerve;
 
 public class RobotContainer {
@@ -30,7 +27,9 @@ public class RobotContainer {
 
   private void configureBindings() {
     swerve.setDefaultCommand(
-      swerve.driveCommand(()->xboxController.getLeftY(), ()->xboxController.getLeftX(), ()->xboxController.getRawAxis(2))
+      swerve.driveCommand(()->Math.pow(xboxController.getLeftY(), 3)*0.3,
+       ()->Math.pow(xboxController.getLeftX(), 3)*0.3, 
+       ()->Math.pow(xboxController.getRawAxis(2), 3)*0.3)
 
     );
     /*
@@ -45,22 +44,9 @@ public class RobotContainer {
       )
     );
     */
-
-    new Trigger(()->xboxController.getRawButton(1)).whileTrue(
-      swerve.setAngleEngine(0, 1)
+    new Trigger(()->xboxController.getRawButton(10)).onTrue(
+      Commands.runOnce(swerve::reset)
     );
-    new Trigger(()->xboxController.getRawButton(2)).whileTrue(
-      swerve.setAngleEngine(1, 1)
-    );
-    new Trigger(()->xboxController.getRawButton(3)).whileTrue(
-      swerve.setAngleEngine(2, 1)
-    );
-    new Trigger(()->xboxController.getRawButton(4)).whileTrue(
-      swerve.setAngleEngine(3, 1)
-    );
-
-
-    
   }
 
   public Command getAutonomousCommand() {
